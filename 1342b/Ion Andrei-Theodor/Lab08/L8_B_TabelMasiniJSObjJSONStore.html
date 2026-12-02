@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabel masini - obiect JSON</title>
+
+<style>
+body { font-family: Arial, sans-serif; margin: 24px; }
+table { font-family: Arial, sans-serif; border-collapse: collapse; width: 100%; margin-top: 16px; }
+td, th { border: 1px solid #dddddd; text-align: left; padding: 8px; }
+th { background: #f2f2f2; }
+form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
+input { padding: 8px; }
+button { padding: 8px 12px; cursor: pointer; }
+#mesaj { min-height: 1.2em; }
+.eroare { color: #b00020; }
+.succes { color: #187a36; }
+</style>
+
+</head>
+<body>
+<h1>Masinile dorite</h1>
+
+<form onsubmit="return adaugaMasina()">
+  <input id="marca" placeholder="Marca" required>
+  <input id="model" placeholder="Model" required>
+  <input id="culoare" placeholder="Culoare" required>
+  <input id="anFab" type="number" placeholder="An fabricatie" required>
+  <button type="submit">Adauga masina</button>
+</form>
+<p id="mesaj" aria-live="polite"></p>
+<table id="tm">
+<tr><th>Marca</th><th>Model</th><th>Culoare</th><th>An fabricatie</th></tr>
+</table>
+
+<script>
+
+function valideaza(marca, model, culoare, an) {
+  if (!marca.trim()) return "Marca nu poate fi goala sau formata doar din spatii.";
+  if (!model.trim()) return "Modelul nu poate fi gol sau format doar din spatii.";
+  if (!culoare.trim()) return "Culoarea nu poate fi goala sau formata doar din spatii.";
+  var anNumar = Number(an);
+  var anCurent = new Date().getFullYear();
+  if (an.trim() === "" || !Number.isInteger(anNumar) || anNumar < 1900 || anNumar > anCurent) {
+    return "Anul fabricatiei trebuie sa fie un numar intreg intre 1900 si " + anCurent + ".";
+  }
+  return "";
+}
+
+function masina(mk, md, cl, an) {
+  this.marca = mk;
+  this.model = md;
+  this.culoare = cl;
+  this.anFab = an;
+  this.randNou = function() {
+    return "<tr><td>" + this.marca + "</td><td>" + this.model + "</td><td>" +
+      this.culoare + "</td><td>" + this.anFab + "</td></tr>";
+  };
+}
+
+var m1 = new masina("Opel", "Zafira", "gri", 2015);
+var m2 = new masina("Seat", "Ibiza", "roz", 2018);
+document.getElementById("tm").innerHTML += m1.randNou();
+document.getElementById("tm").innerHTML += m2.randNou();
+
+if (localStorage.getItem("masinaN")) {
+  var mNoua = JSON.parse(localStorage.getItem("masinaN"));
+  document.getElementById("tm").innerHTML += mNoua.randNou;
+}
+
+function adaugaMasina() {
+  var marca = document.getElementById("marca").value.trim();
+  var model = document.getElementById("model").value.trim();
+  var culoare = document.getElementById("culoare").value.trim();
+  var an = document.getElementById("anFab").value;
+  var mesaj = document.getElementById("mesaj");
+  var eroare = valideaza(marca, model, culoare, an);
+
+  if (eroare !== "") {
+    mesaj.className = "eroare";
+    mesaj.textContent = eroare;
+    return false;
+  }
+
+  var mNoua = new masina(marca, model, culoare, Number(an));
+  document.getElementById("tm").innerHTML += mNoua.randNou();
+  // JSON.stringify nu serializeaza metodele; salvam rezultatul metodei ca text.
+  mNoua.randNou = mNoua.randNou().toString();
+  localStorage.setItem("masinaN", JSON.stringify(mNoua));
+  mesaj.className = "succes";
+  mesaj.textContent = "Masina a fost adaugata si salvata.";
+  document.getElementById("marca").value = "";
+  document.getElementById("model").value = "";
+  document.getElementById("culoare").value = "";
+  document.getElementById("anFab").value = "";
+  return false;
+}
+
+/*
+Exercitiul 4:
+(a) Cheia masinaN contine un obiect JSON cu marca, model, culoare, anFab
+    si randNou, acesta din urma fiind textul HTML al randului.
+(b) randNou este metoda functiei constructor. JSON.stringify omite functiile,
+    de aceea o apelam si inlocuim metoda cu rezultatul ei (un sir de caractere).
+    Fara aceasta atribuire, proprietatea randNou nu ar fi salvata in JSON.
+(c) La reincarcare folosim mNoua.randNou fara paranteze deoarece randNou este
+    acum un sir de caractere HTML, nu o functie.
+(d) Apare o singura masina adaugata: fiecare salvare suprascrie cheia masinaN.
+    In L8_A se intampla acelasi lucru, deoarece valorile sunt salvate in aceleasi
+    chei separate, care sunt suprascrise la fiecare adaugare.
+*/
+
+</script>
+</body>
+</html>
