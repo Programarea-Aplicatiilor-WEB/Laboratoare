@@ -22,6 +22,31 @@
 let filme = [];
 
 // Exercițiul 2: încărcarea fișierului MVs.txt și afișarea tabelului
+async function incarcaDeLaServer() {
+  try {
+    let raspuns = await fetch("MVs.txt");
+    if (!raspuns.ok) {
+      throw new Error("răspuns " + raspuns.status);
+    }
+    filme = JSON.parse(await raspuns.text());
+    afiseaza();
+    document.getElementById("stare").innerHTML = "Încărcat de pe server.";
+  } catch (e) {
+    document.getElementById("stare").innerHTML = "Fișierul nu a putut fi încărcat (" + e.message + ").";
+  }
+}
+
+function afiseaza() {
+  let html = "<tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th></tr>";
+  for (let i = 0; i < filme.length; i++) {
+    html += "<tr><td>" + (i + 1) + "</td><td>" + filme[i][0] + "</td><td>" + filme[i][1] + "</td><td>" +
+    filme[i][2] + "</td>" +
+    "</tr>";
+  }
+  document.getElementById("tabel").innerHTML = html;
+}
+
+incarcaDeLaServer(); // la deschiderea paginii
 
 </script>
 </body>
