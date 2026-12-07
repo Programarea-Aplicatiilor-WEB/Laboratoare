@@ -21,6 +21,7 @@
 <script>
 // Datele din MVs.txt: fiecare film este [titlu, an, platforma]
 let filme = [];
+const CHEIE = "filme";              // cheia din Local Storage
 
 // Exercițiul 2: încărcarea fișierului MVs.txt și afișarea tabelului
 async function incarcaDeLaServer() {
@@ -30,6 +31,7 @@ async function incarcaDeLaServer() {
       throw new Error("răspuns " + raspuns.status);
     }
     filme = JSON.parse(await raspuns.text());
+    salveaza();
     afiseaza();
     document.getElementById("stare").innerHTML = "Încărcat de pe server.";
   } catch (e) {
@@ -37,17 +39,37 @@ async function incarcaDeLaServer() {
   }
 }
 
+// Exercițiul 4: Local Storage reține doar text, deci tabloul se salvează ca JSON
+function salveaza() {
+  localStorage.setItem(CHEIE, JSON.stringify(filme));
+}
+
 function afiseaza() {
-  let html = "<tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th></tr>";
+  let html = "<tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th><th>Operații</th></tr>";
   for (let i = 0; i < filme.length; i++) {
     html += "<tr><td>" + (i + 1) + "</td><td>" + filme[i][0] + "</td><td>" + filme[i][1] + "</td><td>" +
     filme[i][2] + "</td>" +
+    "<td><button type='button' onclick='stergeFilm(" + i + ")'>Șterge</button></td>" +
     "</tr>";
   }
   document.getElementById("tabel").innerHTML = html;
 }
 
-incarcaDeLaServer(); // la deschiderea paginii
+// Exercițiul 4: ștergerea, după poziția din tablou
+function stergeFilm(i) {
+  filme.splice(i, 1);
+  salveaza();
+  afiseaza();
+}
+
+// La deschiderea paginii: datele din Local Storage, dacă există; altfel, de pe server
+if (localStorage.getItem(CHEIE)) {
+  filme = JSON.parse(localStorage.getItem(CHEIE));
+  afiseaza();
+  document.getElementById("stare").innerHTML = "Date din Local Storage.";
+} else {
+  incarcaDeLaServer();
+}
 
 </script>
 </body>
