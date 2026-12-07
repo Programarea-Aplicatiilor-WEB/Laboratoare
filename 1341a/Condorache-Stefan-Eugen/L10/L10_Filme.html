@@ -10,6 +10,13 @@
 <p><a href="index.html">Înapoi la laboratorul 10</a></p>
 
 <!-- Exercițiul 5: formularul de adăugare -->
+<form id="formular" onsubmit="return adaugaFilm()">
+  <input id="titlu" placeholder="Titlu">
+  <input id="an" placeholder="An apariție">
+  <input id="platforma" placeholder="Disponibil pe">
+  <button type="submit">Adaugă</button>
+</form>
+<p id="eroare"></p>
 
 <p>
   <button type="button" onclick="incarcaDeLaServer()">Reîncarcă de pe server</button>
@@ -53,6 +60,34 @@ function afiseaza() {
     "</tr>";
   }
   document.getElementById("tabel").innerHTML = html;
+}
+
+// Exercițiul 5: adăugarea, din formular, cu validare
+function adaugaFilm() {
+  let titlu = document.getElementById("titlu").value.trim();
+  let an = document.getElementById("an").value.trim();
+  let platforma = document.getElementById("platforma").value.trim();
+  let anCurent = new Date().getFullYear();
+  let eroare = "";
+
+  if (titlu === "") {
+    eroare = "Titlul nu poate fi gol.";
+  } else if (!/^[0-9]+$/.test(an) || Number(an) < 1888 || Number(an) > anCurent) {
+    eroare = "Anul trebuie să fie un număr întreg între 1888 și " + anCurent + ".";
+  } else if (platforma === "") {
+    eroare = "Platforma nu poate fi goală.";
+  }
+
+  document.getElementById("eroare").innerHTML = eroare;
+  if (eroare !== "") {
+    return false;                    // filmul nu se adaugă, iar câmpurile rămân completate
+  }
+
+  filme.push([titlu, String(Number(an)), platforma]);   // anul rămâne text, ca în MVs.txt (fără zerouri la început)
+  salveaza();
+  afiseaza();
+  document.getElementById("formular").reset();
+  return false;                      // formularul nu reîncarcă pagina
 }
 
 // Exercițiul 4: ștergerea, după poziția din tablou

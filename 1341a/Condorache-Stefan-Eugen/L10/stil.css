@@ -64,3 +64,13 @@ button:hover {
 #stare {
   margin-left: 6px;
 }
+
+#eroare {
+  color: #b00020;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+#eroare:empty {
+  display: none;
+}
