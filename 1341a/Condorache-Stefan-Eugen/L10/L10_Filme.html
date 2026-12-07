@@ -14,7 +14,8 @@
   <input id="titlu" placeholder="Titlu">
   <input id="an" placeholder="An apariție">
   <input id="platforma" placeholder="Disponibil pe">
-  <button type="submit">Adaugă</button>
+  <button type="submit" id="btnSalveaza">Adaugă</button>
+  <button type="button" id="btnAnuleaza" onclick="anuleaza()" style="display: none">Anulează</button>
 </form>
 <p id="eroare"></p>
 
@@ -29,6 +30,7 @@
 // Datele din MVs.txt: fiecare film este [titlu, an, platforma]
 let filme = [];
 const CHEIE = "filme";              // cheia din Local Storage
+let pozitie = -1;                   // -1 = formularul adaugă
 
 // Exercițiul 2: încărcarea fișierului MVs.txt și afișarea tabelului
 async function incarcaDeLaServer() {
@@ -38,6 +40,9 @@ async function incarcaDeLaServer() {
       throw new Error("răspuns " + raspuns.status);
     }
     filme = JSON.parse(await raspuns.text());
+    if (pozitie !== -1) {
+      anuleaza();                    
+    }
     salveaza();
     afiseaza();
     document.getElementById("stare").innerHTML = "Încărcat de pe server.";
@@ -52,10 +57,11 @@ function salveaza() {
 }
 
 function afiseaza() {
-  let html = "<tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th><th>Operații</th></tr>";
+  let html = "<tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th><th colspan='2'>Operații</th></tr>";
   for (let i = 0; i < filme.length; i++) {
     html += "<tr><td>" + (i + 1) + "</td><td>" + filme[i][0] + "</td><td>" + filme[i][1] + "</td><td>" +
     filme[i][2] + "</td>" +
+    "<td><button type='button' onclick='modificaFilm(" + i + ")'>Modifică</button></td>" +
     "<td><button type='button' onclick='stergeFilm(" + i + ")'>Șterge</button></td>" +
     "</tr>";
   }
@@ -83,16 +89,48 @@ function adaugaFilm() {
     return false;                    // filmul nu se adaugă, iar câmpurile rămân completate
   }
 
-  filme.push([titlu, String(Number(an)), platforma]);   // anul rămâne text, ca în MVs.txt (fără zerouri la început)
+  let film = [titlu, String(Number(an)), platforma];
+  if (pozitie === -1) {
+    filme.push(film);                
+  } else {
+    filme.splice(pozitie, 1, film);  
+  }
   salveaza();
   afiseaza();
-  document.getElementById("formular").reset();
+  reseteazaFormular();
   return false;                      // formularul nu reîncarcă pagina
+}
+
+function modificaFilm(i) {
+  pozitie = i;
+  document.getElementById("titlu").value = filme[i][0];
+  document.getElementById("an").value = filme[i][1];
+  document.getElementById("platforma").value = filme[i][2];
+  document.getElementById("eroare").innerHTML = "";
+  document.getElementById("btnSalveaza").innerHTML = "Salvează modificarea";
+  document.getElementById("btnAnuleaza").style.display = "inline";
+}
+
+function reseteazaFormular() {
+  pozitie = -1;
+  document.getElementById("formular").reset();
+  document.getElementById("btnSalveaza").innerHTML = "Adaugă";
+  document.getElementById("btnAnuleaza").style.display = "none";
+}
+
+function anuleaza() {
+  reseteazaFormular();
+  document.getElementById("eroare").innerHTML = "";
 }
 
 // Exercițiul 4: ștergerea, după poziția din tablou
 function stergeFilm(i) {
   filme.splice(i, 1);
+  if (pozitie === i) {
+    anuleaza();                      // s-a șters chiar filmul care se modifica
+  } else if (pozitie > i) {
+    pozitie--;                       // filmul modificat a urcat cu o poziție în tablou
+  }
   salveaza();
   afiseaza();
 }
