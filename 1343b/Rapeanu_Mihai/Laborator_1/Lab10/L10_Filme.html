@@ -31,29 +31,37 @@ let filme = [];
 const CHEIE = "filme";
 let pozitieModificata = -1;
 
-async function incarcaDeLaServer() {
-    try {
+async function incarcaDeLaServer() 
+{
+    try 
+    {
         let raspuns = await fetch("MVs.txt");
-        if (!raspuns.ok) {
+        if (!raspuns.ok) 
+        {
             throw new Error("răspuns " + raspuns.status);
         }
         filme = JSON.parse(await raspuns.text());
         salveaza();
         afiseaza();
         document.getElementById("stare").innerHTML = "Încărcat de pe server.";
-    } catch (e) {
+    } 
+    catch (e) 
+    {
         document.getElementById("stare").innerHTML = "Fișierul nu a putut fi încărcat (" + e.message + ").";
     }
 }
 
-function salveaza() {
+function salveaza() 
+{
     localStorage.setItem(CHEIE, JSON.stringify(filme));
 }
 
-function afiseaza() {
+function afiseaza() 
+{
     let html = "<tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th><th>Acțiuni</th></tr>";
 
-    for (let i = 0; i < filme.length; i++) {
+    for (let i = 0; i < filme.length; i++) 
+    {
         html += "<tr><td>" + (i + 1) + "</td><td>" + filme[i][0] + "</td><td>" + filme[i][1] + "</td><td>" +
                 filme[i][2] + "</td><td>" +
                 "<button type='button' onclick='modificaFilm(" + i + ")'>Modifică</button> " +
@@ -71,21 +79,26 @@ function adaugaFilm() {
     let anNumeric = Number(an);
     let anCurent = new Date().getFullYear();
 
-    if (titlu === "" || platforma === "") {
+    if (titlu === "" || platforma === "")
+     {
         document.getElementById("mesaj").innerHTML = "Titlul și platforma nu pot fi goale.";
         return false;
     }
 
-    if (!Number.isInteger(anNumeric) || anNumeric < 1888 || anNumeric > anCurent) {
+    if (!Number.isInteger(anNumeric) || anNumeric < 1888 || anNumeric > anCurent) 
+    {
         document.getElementById("mesaj").innerHTML = "Anul trebuie să fie un număr întreg între 1888 și " + anCurent + ".";
         return false;
     }
 
     let film = [titlu, an, platforma];
 
-    if (pozitieModificata === -1) {
+    if (pozitieModificata === -1) 
+    {
         filme.push(film);
-    } else {
+    } 
+    else 
+    {
         filme.splice(pozitieModificata, 1, film);
     }
 
@@ -97,12 +110,16 @@ function adaugaFilm() {
     return false;
 }
 
-function stergeFilm(i) {
+function stergeFilm(i) 
+{
     filme.splice(i, 1);
 
-    if (pozitieModificata === i) {
+    if (pozitieModificata === i) 
+    {
         anuleazaModificarea();
-    } else if (pozitieModificata > i) {
+    } 
+    else if (pozitieModificata > i) 
+    {
         pozitieModificata--;
     }
 
@@ -110,7 +127,8 @@ function stergeFilm(i) {
     afiseaza();
 }
 
-function modificaFilm(i) {
+function modificaFilm(i) 
+{
     pozitieModificata = i;
 
     document.getElementById("titlu").value = filme[i][0];
@@ -122,12 +140,14 @@ function modificaFilm(i) {
     document.getElementById("mesaj").innerHTML = "";
 }
 
-function anuleazaModificarea() {
+function anuleazaModificarea()
+ {
     golesteFormularul();
     document.getElementById("mesaj").innerHTML = "";
 }
 
-function golesteFormularul() {
+function golesteFormularul()
+ {
     document.getElementById("titlu").value = "";
     document.getElementById("an").value = "";
     document.getElementById("platforma").value = "";
@@ -138,11 +158,14 @@ function golesteFormularul() {
     document.getElementById("butonAnuleaza").style.display = "none";
 }
 
-if (localStorage.getItem(CHEIE)) {
+if (localStorage.getItem(CHEIE)) 
+{
     filme = JSON.parse(localStorage.getItem(CHEIE));
     afiseaza();
     document.getElementById("stare").innerHTML = "Date din Local Storage.";
-} else {
+} 
+else 
+{
     incarcaDeLaServer();
 }
 </script>
