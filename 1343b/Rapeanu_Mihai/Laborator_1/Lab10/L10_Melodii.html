@@ -30,35 +30,44 @@ th, td { border: 1px solid gray; padding: 4px 10px; }
 let melodii = [];
 const CHEIE = "melodii";
 
-async function incarcaDeLaServer() {
-    try {
+async function incarcaDeLaServer() 
+{
+    try 
+    {
         let raspuns = await fetch("CDs.txt");
-        if (!raspuns.ok) {
+        if (!raspuns.ok) 
+        {
             throw new Error("răspuns " + raspuns.status);
         }
         melodii = JSON.parse(await raspuns.text());
         salveaza();
         afiseaza();
         document.getElementById("stare").innerHTML = "Încărcat de pe server.";
-    } catch (e) {
+    }
+    catch (e) 
+    {
         document.getElementById("stare").innerHTML = "Fișierul nu a putut fi încărcat (" + e.message + ").";
     }
 }
 
-function salveaza() {
+function salveaza() 
+{
     localStorage.setItem(CHEIE, JSON.stringify(melodii));
 }
 
-function afiseaza() {
+function afiseaza() 
+{
     let html = "<tr><th>Nr.</th><th>Autor</th><th>Titlu</th><th></th></tr>";
-    for (let i = 0; i < melodii.length; i++) {
+    for (let i = 0; i < melodii.length; i++) 
+    {
         html += "<tr><td>" + (i + 1) + "</td><td>" + melodii[i][0] + "</td><td>" + melodii[i][1] + "</td>" +
                 "<td><button type='button' onclick='stergeMelodie(" + i + ")'>Șterge</button></td></tr>";
     }
     document.getElementById("tabel").innerHTML = html;
 }
 
-function adaugaMelodie() {
+function adaugaMelodie() 
+{
     let autor = document.getElementById("autor").value;
     let titlu = document.getElementById("titlu").value;
     melodii.push([autor, titlu]);
@@ -69,17 +78,21 @@ function adaugaMelodie() {
     return false;
 }
 
-function stergeMelodie(i) {
+function stergeMelodie(i) 
+{
     melodii.splice(i, 1);
     salveaza();
     afiseaza();
 }
 
-if (localStorage.getItem(CHEIE)) {
+if (localStorage.getItem(CHEIE)) 
+{
     melodii = JSON.parse(localStorage.getItem(CHEIE));
     afiseaza();
     document.getElementById("stare").innerHTML = "Date din Local Storage.";
-} else {
+} 
+else 
+{
     incarcaDeLaServer();
 }
 </script>
