@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Laborator 10 – Filme (bonus)</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<h1>Filme – căutare și sortare</h1>
+<p><a href="index.html">Înapoi la laboratorul 10</a></p>
+
+<!-- Exercițiul 5: formularul de adăugare (folosit și la modificare, ex. 6) -->
+<form onsubmit="return trimiteFormular()">
+  <input id="titlu" placeholder="Titlu">
+  <input id="an" placeholder="An apariție">
+  <input id="platforma" placeholder="Platformă">
+  <button type="submit" id="butonTrimite">Adaugă</button>
+  <button type="button" id="butonAnuleaza" onclick="anuleazaModificarea()" style="display: none">Anulează</button>
+</form>
+<p id="mesaj" class="eroare"></p>
+
+<p>
+  <button type="button" onclick="incarcaDeLaServer()">Reîncarcă de pe server</button>
+  <span id="stare"></span>
+</p>
+
+<!-- Bonus: căutare după titlu (a) și sortare după an (b) -->
+<p>
+  <input id="cautare" placeholder="Caută după titlu" oninput="afiseaza()">
+  <button type="button" onclick="sorteazaDupaAn()">Sortează după an</button>
+  <span id="afisate"></span>
+</p>
+
+<table id="tabel"></table>
+
+<script>
+// Datele din MVs.txt: fiecare film este [titlu, an, platforma]
+let filme = [];
+const CHEIE = "filme";              // cheia din Local Storage
+let pozitieModificata = -1;         // -1 = formularul adaugă; altfel, poziția filmului modificat
+
+// Exercițiul 2: încărcarea fișierului MVs.txt și afișarea tabelului
+async function incarcaDeLaServer() {
+    try {
+        let raspuns = await fetch("MVs.txt");
+        if (!raspuns.ok) {
+            throw new Error("răspuns " + raspuns.status);
+        }
+        filme = JSON.parse(await raspuns.text());
+        anuleazaModificarea();       // pozițiile s-au schimbat: o modificare în curs nu mai are sens
+        salveaza();                  // ex. 4: se salvează după încărcarea de pe server
+        afiseaza();
+        document.getElementById("stare").innerHTML = "Încărcat de pe server.";
+    } catch (e) {
+        document.getElementById("stare").innerHTML = "Fișierul nu a putut fi încărcat (" + e.message + ").";
+    }
+}
+
+// Exercițiul 4: păstrarea în Local Storage, ca text JSON
+function salveaza() {
+    localStorage.setItem(CHEIE, JSON.stringify(filme));
+}
+
+// Afișarea: tabelul se reface din tablou, doar cu filmele care conțin textul căutat (bonus a)
+function afiseaza() {
+    let text = document.getElementById("cautare").value.trim().toLowerCase();
+    let html = "<tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th><th></th></tr>";
+    let nrAfisate = 0;
+    for (let i = 0; i < filme.length; i++) {
+        if (!filme[i][0].toLowerCase().includes(text)) {
+            continue;                // filmul nu se potrivește căutării
+        }
+        nrAfisate++;
+        // butoanele primesc poziția i din tabloul complet, nu numărul rândului afișat
+        html += "<tr><td>" + nrAfisate + "</td><td>" + filme[i][0] + "</td><td>" + filme[i][1] + "</td><td>" +
+                filme[i][2] + "</td>" +
+                "<td><button type='button' onclick='modificaFilm(" + i + ")'>Modifică</button>" +
+                "<button type='button' onclick='stergeFilm(" + i + ")'>Șterge</button></td></tr>";
+    }
+    document.getElementById("tabel").innerHTML = html;
+    document.getElementById("afisate").innerHTML = "Afișate: " + nrAfisate + " din " + filme.length;
+}
+
+// Bonus b: sortarea crescătoare după anul apariției; noua ordine se salvează
+function sorteazaDupaAn() {
+    filme.sort(function (a, b) { return Number(a[1]) - Number(b[1]); });
+    anuleazaModificarea();           // pozițiile s-au schimbat: o modificare în curs nu mai are sens
+    salveaza();
+    afiseaza();
+}
+
+// Exercițiul 4: ștergerea, după poziția din tablou
+function stergeFilm(i) {
+    filme.splice(i, 1);
+    // dacă se șterge filmul aflat în modificare, sau unul de dinaintea lui, formularul revine la „Adaugă”
+    if (pozitieModificata !== -1) {
+        anuleazaModificarea();
+    }
+    salveaza();
+    afiseaza();
+}
+
+// Exercițiul 5: adăugarea cu validare; exercițiul 6: aceeași funcție salvează și modificarea
+function trimiteFormular() {
+    let titlu = document.getElementById("titlu").value.trim();
+    let an = document.getElementById("an").value.trim();
+    let platforma = document.getElementById("platforma").value.trim();
+    let anCurent = new Date().getFullYear();
+    let mesaj = document.getElementById("mesaj");
+
+    if (titlu === "") {
+        mesaj.innerHTML = "Titlul nu poate fi gol.";
+        return false;
+    }
+    if (an === "" || !Number.isInteger(Number(an)) || Number(an) < 1888 || Number(an) > anCurent) {
+        mesaj.innerHTML = "Anul trebuie să fie un număr întreg între 1888 și " + anCurent + ".";
+        return false;
+    }
+    if (platforma === "") {
+        mesaj.innerHTML = "Platforma nu poate fi goală.";
+        return false;
+    }
+
+    let film = [titlu, String(Number(an)), platforma];   // anul se păstrează ca text, ca în MVs.txt
+    if (pozitieModificata === -1) {
+        filme.push(film);
+    } else {
+        filme.splice(pozitieModificata, 1, film);
+    }
+    anuleazaModificarea();           // golește formularul și îl readuce la „Adaugă”
+    salveaza();
+    afiseaza();
+    return false;                    // formularul nu reîncarcă pagina
+}
+
+// Exercițiul 6: completarea formularului cu datele filmului ales
+function modificaFilm(i) {
+    pozitieModificata = i;
+    document.getElementById("titlu").value = filme[i][0];
+    document.getElementById("an").value = filme[i][1];
+    document.getElementById("platforma").value = filme[i][2];
+    document.getElementById("butonTrimite").innerHTML = "Salvează modificarea";
+    document.getElementById("butonAnuleaza").style.display = "inline";
+    document.getElementById("mesaj").innerHTML = "";
+}
+
+// Exercițiul 6: „Anulează” – golește formularul și îl readuce la „Adaugă”
+function anuleazaModificarea() {
+    pozitieModificata = -1;
+    document.getElementById("titlu").value = "";
+    document.getElementById("an").value = "";
+    document.getElementById("platforma").value = "";
+    document.getElementById("butonTrimite").innerHTML = "Adaugă";
+    document.getElementById("butonAnuleaza").style.display = "none";
+    document.getElementById("mesaj").innerHTML = "";
+}
+
+// La deschiderea paginii: datele din Local Storage, dacă există; altfel, de pe server
+if (localStorage.getItem(CHEIE)) {
+    filme = JSON.parse(localStorage.getItem(CHEIE));
+    afiseaza();
+    document.getElementById("stare").innerHTML = "Date din Local Storage.";
+} else {
+    incarcaDeLaServer();
+}
+</script>
+</body>
+</html>
