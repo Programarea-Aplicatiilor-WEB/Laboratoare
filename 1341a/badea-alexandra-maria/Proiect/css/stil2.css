@@ -1,0 +1,145 @@
+/* albastru  */
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    background-color: #798EF6;
+    color: #081242;
+}
+
+/* Antet - Culoarea 1 */
+#antet {
+    background-color: #183BF0;
+    color: #FFFFFF;
+    padding: 20px;
+    text-align: center;
+}
+
+#antet h1 {
+    margin: 0 0 8px 0;
+}
+
+#antet p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Meniu de navigare - Culoarea 2, orizontal, fără buline, tip butoane */
+nav {
+    background-color: #DDE3FD;
+    padding: 12px 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 8px;
+}
+
+nav ul li a {
+    display: inline-block;
+    padding: 8px 18px;
+    background-color: #183BF0;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    border: 2px solid #0A2299;
+}
+
+nav ul li a:hover {
+    background-color: #798EF6;
+    color: #081242;
+}
+
+nav ul li a.activ {
+    background-color: #0A2299;
+    color: #FFFFFF;
+}
+
+/* Conținutul principal - Culoarea 3 */
+#main {
+    background-color: #798EF6;
+    color: #081242;
+    padding: 20px 30px;
+    min-height: 400px;
+}
+
+/* Imagini - chenar de 10px în Culoarea 2 */
+img {
+    border: 10px solid #DDE3FD;
+    margin: 5px;
+    vertical-align: top;
+}
+
+/* Imaginea animată - V1: 25% latime, 4 pasi pe acelasi rand */
+.animata {
+    display: block;
+    width: 25%;
+    height: auto;
+    box-sizing: border-box;
+    margin: 10px 0;
+    animation: deplasare 6s steps(1, end) infinite;
+}
+
+@keyframes deplasare {
+    0%     { margin-left: 0%; }
+    16.66% { margin-left: 25%; }
+    33.33% { margin-left: 50%; }
+    50%    { margin-left: 75%; }
+    66.66% { margin-left: 50%; }
+    83.33% { margin-left: 25%; }
+    100%   { margin-left: 0%; }
+}
+
+/* Tabele - V1: 80% latime, centrate, chenare contopite, randuri alternante */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    color: #081242;
+}
+
+table, th, td {
+    border: 1px solid #0A2299;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #0A2299;
+    color: #FFFFFF;
+}
+
+tr:nth-child(even) {
+    background-color: #DDE3FD;
+}
+
+/* Footer - Culoarea 4 */
+footer {
+    background-color: #0A2299;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
+#btn-tema, #btn-fundal {
+    margin: 12px 5px 0 5px;
+    padding: 6px 14px;
+    background-color: #DDE3FD;
+    color: #081242;
+    border: 2px solid #0A2299;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
