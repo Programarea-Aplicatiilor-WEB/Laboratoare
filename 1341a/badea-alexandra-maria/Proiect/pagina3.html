@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Turism și Animale - Jurnal Trasee</title>
+    <link id="stil-activ" rel="stylesheet" href="css/stil1.css">
+</head>
+<body>
+    <div id="antet">
+        <h1>Jurnal Trasee Montane</h1>
+        <p>Aplicație pentru gestiunea traseelor montane și observarea faunei.</p>
+        <button type="button" id="btn-tema" onclick="schimbaTema()">Schimbă tema (Albastru)</button>
+        <button type="button" id="btn-fundal" onclick="schimbaFundalMain()">Schimbă fundalul</button>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="pagina1.html">Turism</a></li>
+            <li><a href="pagina2.html">Animale</a></li>
+            <li><a href="pagina3.html" class="activ">Jurnal Trasee</a></li>
+        </ul>
+    </nav>
+
+    <main id="main">
+        <section id="sectiune-autentificare">
+            <h2>Autentificare – Jurnal Trasee Montane</h2>
+            <p>Autentifică-te sau înregistrează un cont nou pentru a vedea și gestiona traseele.</p>
+
+            <form id="form-auth" novalidate>
+                <p>
+                    <label for="utilizator">Utilizator:</label><br>
+                    <input type="text" id="utilizator" name="utilizator" placeholder="ex: alexandra">
+                </p>
+                <p>
+                    <label for="parola">Parolă:</label><br>
+                    <input type="password" id="parola" name="parola" placeholder="Introdu parola">
+                </p>
+                <p>
+                    <button type="submit" id="btn-autentificare">Autentificare</button>
+                    <button type="button" id="btn-inregistrare">Înregistrare</button>
+                </p>
+            </form>
+
+            <p id="mesaj-auth"></p>
+        </section>
+
+        <section id="sectiune-gestiune" style="display: none;">
+            <h2>Jurnal Trasee Montane</h2>
+            <p>
+                Ești conectat(ă) ca: <strong id="nume-utilizator-activ"></strong>
+                <button type="button" id="btn-deconectare">Deconectare</button>
+            </p>
+
+            <form id="form-traseu" novalidate>
+                <input type="hidden" id="index-editare" value="">
+
+                <p>
+                    <label for="camp-traseu">Nume traseu:</label><br>
+                    <input type="text" id="camp-traseu" name="traseu" placeholder="ex: Cabana Caraiman">
+                    <span id="eroare-traseu" class="eroare"></span>
+                </p>
+
+                <p>
+                    <label for="camp-zona">Zonă montană:</label><br>
+                    <input type="text" id="camp-zona" name="zona" placeholder="ex: Munții Bucegi">
+                    <span id="eroare-zona" class="eroare"></span>
+                </p>
+
+                <p>
+                    <label for="camp-animale">Animale observabile:</label><br>
+                    <input type="text" id="camp-animale" name="animale" placeholder="ex: Capra neagră, vulpe">
+                    <span id="eroare-animale" class="eroare"></span>
+                </p>
+
+                <p>
+                    <label for="camp-acces">Accesibilitate:</label><br>
+                    <input type="text" id="camp-acces" name="acces" placeholder="ex: Tren / Mașină">
+                    <span id="eroare-acces" class="eroare"></span>
+                </p>
+
+                <p>
+                    <label for="camp-dificultate">Dificultate:</label><br>
+                    <select id="camp-dificultate" name="dificultate">
+                        <option value="">-- Alege dificultatea --</option>
+                        <option value="Ușoară">Ușoară</option>
+                        <option value="Medie">Medie</option>
+                        <option value="Dificilă">Dificilă</option>
+                    </select>
+                    <span id="eroare-dificultate" class="eroare"></span>
+                </p>
+
+                <p>
+                    <label for="camp-pret">Cost estimat (lei):</label><br>
+                    <input type="text" id="camp-pret" name="pret" inputmode="decimal" placeholder="ex: 120.50">
+                    <span id="eroare-pret" class="eroare"></span>
+                </p>
+
+                <p>
+                    <button type="submit" id="btn-salvare">Adaugă traseu</button>
+                    <button type="button" id="btn-anuleaza" style="display: none;">Anulează editarea</button>
+                </p>
+            </form>
+
+            <p id="mesaj-formular"></p>
+
+            <p>
+                <button type="button" id="btn-reincarca">Reîncarcă de pe server</button>
+            </p>
+
+            <table id="tabel-trasee">
+                <thead>
+                    <tr>
+                        <th>Traseu</th>
+                        <th>Zonă</th>
+                        <th>Animale observabile</th>
+                        <th>Accesibilitate</th>
+                        <th>Dificultate</th>
+                        <th>Cost estimat (lei)</th>
+                        <th>Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody id="corp-tabel-trasee"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        Copyright FSA gr. 1341 2026-2027 - Badea Alexandra
+    </footer>
+    <script src="js/scripturi.js"></script>
+</body>
+</html>

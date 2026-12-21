@@ -1,0 +1,66 @@
+[
+    {
+        "traseu": "Cascada Urlătoarea",
+        "zona": "Munții Bucegi",
+        "animale": "Urs brun, vulpe, veveriță",
+        "acces": "Tren / Mașină",
+        "dificultate": "Ușoară",
+        "pret": 65
+    },
+    {
+        "traseu": "Canionul 7 Scări",
+        "zona": "Piatra Mare",
+        "animale": "Salamandră, veveriță, ciocănitoare",
+        "acces": "Tren / Mașină",
+        "dificultate": "Ușoară",
+        "pret": 85.5
+    },
+    {
+        "traseu": "Crucea Caraiman",
+        "zona": "Munții Bucegi",
+        "animale": "Capra neagră, acvila de munte",
+        "acces": "Tren / Mașină",
+        "dificultate": "Medie",
+        "pret": 120.5
+    },
+    {
+        "traseu": "Cabana Vârful Ciucaș",
+        "zona": "Ciucaș",
+        "animale": "Cerb carpatin, urs brun, vulpe",
+        "acces": "Mașină / Autobuz",
+        "dificultate": "Medie",
+        "pret": 145
+    },
+    {
+        "traseu": "Vârful Omu",
+        "zona": "Munții Bucegi",
+        "animale": "Capra neagră, marmotă",
+        "acces": "Tren / Mașină",
+        "dificultate": "Dificilă",
+        "pret": 175.75
+    },
+    {
+        "traseu": "Cabana Mălăiești",
+        "zona": "Munții Bucegi",
+        "animale": "Cerb carpatin, lup, râs, urs brun",
+        "acces": "Mașină / Autobuz",
+        "dificultate": "Medie",
+        "pret": 195
+    },
+    {
+        "traseu": "Lacul Bâlea",
+        "zona": "Munții Făgăraș",
+        "animale": "Marmotă alpină, capra neagră",
+        "acces": "Mașină / Telecabină",
+        "dificultate": "Dificilă",
+        "pret": 210.25
+    },
+    {
+        "traseu": "Jepii Mici",
+        "zona": "Munții Bucegi",
+        "animale": "Capra neagră, urs brun",
+        "acces": "Tren / Mașină",
+        "dificultate": "Dificilă",
+        "pret": 165.5
+    }
+]

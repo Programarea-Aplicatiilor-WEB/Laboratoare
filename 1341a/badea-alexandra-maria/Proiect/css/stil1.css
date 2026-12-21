@@ -1,0 +1,238 @@
+/* verde*/
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #9BD770;
+    color: #14260B;
+}
+
+/* Antet - Culoarea 1 */
+#antet {
+    background-color: #66B032;
+    color: #102006;
+    padding: 20px;
+    text-align: center;
+}
+
+#antet h1 {
+    margin: 0 0 8px 0;
+}
+
+#antet p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Meniu de navigare - Culoarea 2, orizontal, fără buline, tip butoane */
+nav {
+    background-color: #EBF7E3;
+    padding: 12px 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 8px;
+}
+
+nav ul li a {
+    display: inline-block;
+    padding: 8px 18px;
+    background-color: #66B032;
+    color: #102006;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    border: 2px solid #375F1B;
+}
+
+nav ul li a:hover {
+    background-color: #9BD770;
+    color: #102006;
+}
+
+nav ul li a.activ {
+    background-color: #375F1B;
+    color: #FFFFFF;
+}
+
+/* Conținutul principal - Culoarea 3 */
+#main {
+    background-color: #9BD770;
+    color: #14260B;
+    padding: 20px 30px;
+    min-height: 400px;
+}
+
+/* Imagini - chenar de 5px în Culoarea 2 */
+img {
+    border: 5px solid #EBF7E3;
+    margin: 5px;
+    vertical-align: top;
+}
+
+/* Imaginea animată - V1: 25% latime, 4 pasi pe acelasi rand */
+.animata {
+    display: block;
+    width: 25%;
+    height: auto;
+    box-sizing: border-box;
+    margin: 10px 0;
+    animation: deplasare 6s steps(1, end) infinite;
+}
+
+@keyframes deplasare {
+    0%     { margin-left: 0%; }
+    16.66% { margin-left: 25%; }
+    33.33% { margin-left: 50%; }
+    50%    { margin-left: 75%; }
+    66.66% { margin-left: 50%; }
+    83.33% { margin-left: 25%; }
+    100%   { margin-left: 0%; }
+}
+
+/* Tabele - V1: 80% latime, centrate, chenare contopite, randuri alternante */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    color: #14260B;
+}
+
+table, th, td {
+    border: 1px solid #375F1B;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #375F1B;
+    color: #FFFFFF;
+}
+
+tr:nth-child(even) {
+    background-color: #EBF7E3;
+}
+
+/* Footer - Culoarea 4 */
+footer {
+    background-color: #375F1B;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
+
+
+#btn-tema, #btn-fundal {
+    margin: 12px 5px 0 5px;
+    padding: 6px 14px;
+    background-color: #EBF7E3;
+    color: #102006;
+    border: 2px solid #375F1B;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#sectiune-autentificare,
+#sectiune-gestiune {
+    padding: 20px 30px;
+}
+
+/* Stilizare pagina3.html */
+#sectiune-autentificare,
+#sectiune-gestiune {
+    padding: 20px 30px;
+}
+
+#form-auth,
+#form-traseu {
+    max-width: 650px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    background-color: #f4fbf5;
+    border: 1px solid #2e7d32;
+    border-radius: 6px;
+}
+
+#form-auth label,
+#form-traseu label {
+    font-weight: bold;
+}
+
+#form-auth input,
+#form-traseu input[type="text"],
+#form-traseu select {
+    width: 100%;
+    max-width: 320px;
+    padding: 6px 8px;
+    margin-top: 4px;
+    border: 1px solid #4caf50;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.eroare {
+    font-size: 0.9em;
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+#mesaj-auth,
+#mesaj-formular {
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+#btn-autentificare,
+#btn-inregistrare,
+#btn-salvare,
+#btn-reincarca,
+#btn-deconectare,
+#btn-anuleaza,
+.btn-editeaza,
+.btn-sterge {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    color: #ffffff;
+    background-color: #2e7d32;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#btn-autentificare:hover,
+#btn-inregistrare:hover,
+#btn-salvare:hover,
+#btn-reincarca:hover,
+#btn-deconectare:hover,
+.btn-editeaza:hover {
+    background-color: #1b5e20;
+}
+
+#btn-anuleaza,
+.btn-sterge {
+    background-color: #c62828;
+}
+
+#btn-anuleaza:hover,
+.btn-sterge:hover {
+    background-color: #8e0000;
+}
+
+#tabel-trasee td:last-child {
+    white-space: nowrap;
+}
