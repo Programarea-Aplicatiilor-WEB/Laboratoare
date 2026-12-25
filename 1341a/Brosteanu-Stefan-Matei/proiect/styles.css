@@ -1,0 +1,39 @@
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: #1c0063;
+  display: flex;
+}
+ul li a {
+  display: block;
+  color: white;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+li{
+    color: white;
+}
+ul li a:hover {
+  background-color: #4f0ae3;
+}
+footer{
+    background-color: #1c0063;
+    color: #ffffff;
+}
+#gif{
+   position:absolute;
+   width: 290px;
+   height: 176px;
+   left:1180px;
+   top: 109px;
+}
+.poveste ul {
+  display: block;
+  background-color: transparent;
+  list-style-type: disc;
+  padding-left: 40px;
+}
+.poveste li {
+  color: inherit;
+}

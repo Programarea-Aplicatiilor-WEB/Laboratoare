@@ -1,0 +1,32 @@
+body{
+    background-color: antiquewhite;
+}
+h1{
+    color: blueviolet;
+}
+table {
+    border-collapse: collapse;
+    
+}
+tr:nth-child(even){
+    background-color: bisque;
+}
+td
+  {
+    border: 1px solid grey;
+    padding: 4px 10px;
+  }
+th{
+    border: 1px solid grey;
+    padding: 4px 10px;
+    background-color: blueviolet;
+    color: white;
+
+}
+  button{
+    background-color:rgb(245, 179, 93);
+    border-radius: 5px;
+  }
+  .formPopup {
+    display: none;
+   }

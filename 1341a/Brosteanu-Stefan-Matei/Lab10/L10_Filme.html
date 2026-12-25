@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Laborator 10 – Filme</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Filme</h1>
+
+    <p><a href="index.html">Înapoi la laboratorul 10</a></p>
+
+    <form onsubmit="return adaugaFilm()">
+      <input type="text" name="titlu" id="titlu" placeholder="Titlu" required />
+      <input
+        type="number"
+        name="An"
+        id="an"
+        placeholder="An aparitie"
+        required
+      />
+      <input
+        type="text"
+        name="platforma"
+        id="platforma"
+        placeholder="Platforma"
+      />
+      <button type="submit">Adauga</button>
+    </form>
+    <p id="formStatus"></p>
+    <p>
+      <button type="button" onclick="incarcaDeLaServer()">
+        Reîncarcă de pe server
+      </button>
+      <span id="stare"></span>
+    </p>
+
+    <div class="formPopup" id="modifica">
+      <form
+        action="javascript:;"
+        onsubmit="modificaFilm()"
+        class="formContainer"
+      >
+        <h2>Modifica film</h2>
+        <label for="titluM">
+          <strong>Titlu</strong>
+        </label>
+        <input
+          type="text"
+          id="titluM"
+          placeholder="Titlul filmului"
+          name="titlu"
+          required
+        />
+        <label for="anM">
+          <strong>An</strong>
+        </label>
+        <input
+          type="text"
+          id="anM"
+          placeholder="Anul aparitiei"
+          name="An"
+          required
+        />
+        <label for="platformaM">
+          <strong>Platforma</strong>
+        </label>
+        <input
+          type="text"
+          id="platformaM"
+          placeholder="Platforma"
+          name="platformaM"
+          required
+        />
+        <button type="submit" class="btn">Modifica</button>
+        <button
+          type="button"
+          class="btn cancel"
+          onclick="closeForm('modifica')"
+        >
+          Close
+        </button>
+      </form>
+    </div>
+
+    <table id="tabel"></table>
+
+    <script>
+      let indexEditat = -1;
+
+      // Datele din MVs.txt: fiecare film este [titlu, an, platforma]
+      let filme = [];
+      const KEY = "FILME";
+
+      async function incarcaDeLaServer() {
+        try {
+          const res = await fetch("MVs.txt");
+          if (!res.ok) {
+            throw new Error(`Error: ${res.status}`);
+          }
+          filme = [];
+          filme = JSON.parse(await res.text());
+          await save();
+          afiseaza();
+        } catch (error) {
+          document.getElementById("stare").innerText =
+            "Eroare la incarcare" + error;
+        }
+      }
+
+      async function save() {
+        localStorage.setItem(KEY, JSON.stringify(filme));
+      }
+
+      function afiseaza() {
+        let html =
+          "<tr><th>Nr.</th><th>Titlu</th><th>An</th><th>Platforma</th><th colspan=2>Operatii</th></tr>";
+        for (let i = 0; i < filme.length; i++) {
+          html +=
+            "<tr><td>" +
+            (i + 1) +
+            "</td><td>" +
+            filme[i][0] +
+            "</td><td>" +
+            filme[i][1] +
+            "</td><td>" +
+            filme[i][2] +
+            "</td><td><button type='button' onclick='stergeFilm(" +
+            i +
+            ")'>Șterge</button></td><td><button type='button' onclick='openForm(" +
+            i +
+            ")'>Modifica</button>" +
+            "</td></tr>";
+        }
+        document.getElementById("tabel").innerHTML = html;
+      }
+
+      function stergeFilm(i) {
+        filme.splice(i, 1);
+        afiseaza();
+        save();
+      }
+      function adaugaFilm() {
+        const titlu = document.getElementById("titlu").value;
+        const an = document.getElementById("an").value;
+        if (Number(an) < 1888 || Number(an) > new Date().getFullYear()) {
+          document.getElementById("formStatus").innerText = "INPUT INVALID";
+          return false;
+        }
+        const platforma = document.getElementById("platforma").value;
+        if (!titlu.trim() || !platforma.trim()) {
+          document.getElementById("formStatus").innerText = "INPUT INVALID";
+          return false;
+        }
+        const film = [titlu, an, platforma];
+        console.log(film);
+        filme.push(film);
+        save();
+        afiseaza();
+        return false;
+      }
+      function openForm(i) {
+        indexEditat = i;
+        let frm = document.getElementById("modifica");
+        frm.style.display = "block";
+
+        titluM.value = filme[i][0];
+        anM.value = filme[i][1];
+        platformaM.value = filme[i][2];
+      }
+
+      function modificaFilm() {
+        if (indexEditat === -1) return;
+
+        if (
+          Number(anM.value) < 1888 ||
+          Number(anM.value) > new Date().getFullYear() ||
+          !titluM.value.trim() ||
+          !platformaM.value.trim()
+        ) {
+          alert("Date invalide!");
+          return;
+        }
+
+        filme[indexEditat] = [titluM.value, anM.value, platformaM.value];
+        save();
+        afiseaza();
+        closeForm("modifica");
+      }
+
+      function closeForm(opt) {
+        document.getElementById(opt).style.display = "none";
+        indexEditat = -1;
+      }
+
+      if (localStorage.getItem(KEY)) {
+        filme = JSON.parse(localStorage.getItem(KEY));
+        afiseaza();
+        document.getElementById("stare").innerHTML = "Date din Local Storage.";
+      } else {
+        incarcaDeLaServer();
+      }
+    </script>
+  </body>
+</html>
