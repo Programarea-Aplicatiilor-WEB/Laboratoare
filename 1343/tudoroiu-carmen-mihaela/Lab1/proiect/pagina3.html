@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Aplicație – Colecția mea de cărți de șah</title>
+<link id="stylesheet" rel="stylesheet" href="css/stil1.css">
+</head>
+<body>
+    <div id="antet">
+        <h1>Colecția mea de cărți de șah</h1>
+        <p>Aplicație pentru gestionarea colecției personale de cărți de șah.</p>
+        <div class="butoane-antet">
+            <button id="btn-stil">Schimbă stilul</button>
+            <button id="btn-fundal">Schimbă culoarea fundalului</button>
+        </div>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="pagina1.html">Șah</a></li>
+            <li><a href="pagina2.html">Formula 1</a></li>
+            <li class="activ"><a href="pagina3.html">Aplicație</a></li>
+        </ul>
+    </nav>
+    <div id="main">
+        <h2>Colecția mea de cărți de șah</h2>
+        <p>Această pagină conține o aplicație pentru gestionarea colecției mele de cărți de șah. Autentifică-te pentru a putea adăuga, modifica sau șterge cărți.</p>
+
+        <section id="sectiune-autentificare">
+            <h3>Autentificare</h3>
+            <form id="form-autentificare" class="formular" novalidate>
+                <label for="nume-utilizator">Nume:</label>
+                <input type="text" id="nume-utilizator" placeholder="Nume și prenume">
+                <label for="parola-utilizator">Parolă:</label>
+                <input type="password" id="parola-utilizator">
+                <button type="button" id="btn-inregistrare" class="buton-js">Înregistrare</button>
+                <button type="submit" id="btn-autentificare" class="buton-js">Autentificare</button>
+            </form>
+            <p id="mesaj-autentificare" class="mesaj"></p>
+        </section>
+
+        <section id="panou-gestiune" hidden>
+            <h3>Gestiunea colecției</h3>
+            <form id="form-carte" class="formular" novalidate>
+                <label for="titlu">Titlu:</label>
+                <input type="text" id="titlu">
+                <label for="autor">Autor:</label>
+                <input type="text" id="autor">
+                <label for="editura">Editura:</label>
+                <input type="text" id="editura">
+                <label for="pret">Preț (lei):</label>
+                <input type="number" id="pret" step="0.01" min="0.01">
+                <button type="submit" id="btn-salveaza" class="buton-js">Adaugă</button>
+                <button type="button" id="btn-goleste" class="buton-js">Golește formularul</button>
+            </form>
+            <p id="mesaj-formular" class="mesaj"></p>
+
+            <div class="bara-tabel">
+                <h3>Lista cărților din colecție</h3>
+                <button type="button" id="btn-reincarca" class="buton-js">Reîncarcă de pe server</button>
+            </div>
+            <p id="mesaj-date" class="mesaj"></p>
+            <table id="tabel-carti">
+                <thead>
+                    <tr>
+                        <th>Titlu</th>
+                        <th>Autor</th>
+                        <th>Editura</th>
+                        <th>Preț (lei)</th>
+                        <th>Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </div>
+    <footer>
+        <p>© Copyright FSA gr. 1343a 2026-2027 - Tudoroiu Carmen-Mihaela</p>
+    </footer>
+    <script src="js/scripturi.js"></script>
+</body>
+</html>

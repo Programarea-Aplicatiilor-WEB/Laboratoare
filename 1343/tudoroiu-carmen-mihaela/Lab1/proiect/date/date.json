@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "titlu": "Ghidul jocului de șah pentru elevi",
+        "autor": "Marius Ceteraș",
+        "editura": "Unirea",
+        "pret": 52.86
+    },
+    {
+        "id": 2,
+        "titlu": "Learning chess step 1",
+        "autor": "Rob Brunia, Cor Van Wijgerden",
+        "editura": "KNSB Dutch",
+        "pret": 27.00
+    },
+    {
+        "id": 3,
+        "titlu": "Learning chess step 2",
+        "autor": "Rob Brunia, Cor Van Wijgerden",
+        "editura": "KNSB Dutch",
+        "pret": 27.00
+    },
+    {
+        "id": 4,
+        "titlu": "Learning chess step 3",
+        "autor": "Rob Brunia, Cor Van Wijgerden",
+        "editura": "KNSB Dutch",
+        "pret": 27.00
+    },
+    {
+        "id": 5,
+        "titlu": "100 teste de șah. Procedee tactice elementare",
+        "autor": "Marius Ceteraș",
+        "editura": "Unirea",
+        "pret": 48.00
+    },
+    {
+        "id": 6,
+        "titlu": "Integrala de șah, vol. 2: 1971-1980",
+        "autor": "Florin Gheorghiu",
+        "editura": "Cartea Românească Educațional",
+        "pret": 61.01
+    },
+    {
+        "id": 7,
+        "titlu": "Sistemul meu șahist",
+        "autor": "Aron Nimzowitsch",
+        "editura": "Rosetti",
+        "pret": 45.00
+    },
+    {
+        "id": 8,
+        "titlu": "Woodpecker Method",
+        "autor": "Axel Smith & Hans Tikkanen",
+        "editura": "Quality Chess",
+        "pret": 148.00
+    }
+]
