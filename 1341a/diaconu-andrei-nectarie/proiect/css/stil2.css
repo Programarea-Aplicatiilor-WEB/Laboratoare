@@ -1,0 +1,299 @@
+/*
+ * stil2.css — varianta V3, schema mov
+ * Diaconu Andrei Nectarie, grupa 1341
+ * Culoarea 1 (fundal #antet): #6C3483
+ * Culoarea 2 (fundal nav și chenar imagini): #F4ECF7
+ * Culoarea 3 (fundal #main): #C39BD3
+ * Culoarea 4 (fundal footer): #4A235A
+ * Chenar imagini: 10px solid, culoarea 2
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  line-height: 1.6;
+  color: #1C2833;
+  background-color: #F4ECF7;
+}
+
+#antet {
+  background-color: #6C3483;
+  color: #F5EEF8;
+  padding: 16px 24px 20px;
+}
+
+#antet h1 {
+  margin: 0 0 8px;
+}
+
+#stare-stil {
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #4A235A;
+  color: #F5EEF8;
+  border: 2px solid #F4ECF7;
+  padding: 8px 14px;
+  margin: 4px 8px 4px 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #F4ECF7;
+  color: #4A235A;
+}
+
+nav {
+  background-color: #F4ECF7;
+  border-top: 4px solid #4A235A;
+  border-bottom: 4px solid #4A235A;
+  padding: 10px 24px;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  display: inline-block;
+  margin: 6px 8px 6px 0;
+}
+
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  padding: 8px 14px;
+  background-color: #6C3483;
+  color: #F5EEF8;
+  border: 2px solid #4A235A;
+  font-weight: bold;
+}
+
+nav a:hover {
+  background-color: #4A235A;
+  color: #F7DC6F;
+}
+
+nav a.activ {
+  background-color: #F7DC6F;
+  color: #1C2833;
+  border: 3px solid #1C2833;
+}
+
+nav a.activ:hover {
+  background-color: #F4D03F;
+  color: #1C2833;
+}
+
+#main {
+  background-color: #C39BD3;
+  color: #1C2833;
+  padding: 16px 24px 28px;
+}
+
+#main.fundal-alternativ {
+  background-color: #0E6655;
+  color: #E8F8F5;
+}
+
+#main.fundal-alternativ a {
+  color: #FCF3CF;
+}
+
+#main.fundal-alternativ table {
+  color: #1C2833;
+}
+
+#main p,
+#main li {
+  max-width: 68ch;
+}
+
+#main a {
+  color: #2C1254;
+  font-weight: bold;
+}
+
+#main ul,
+#main ol {
+  padding-left: 24px;
+}
+
+#main li {
+  margin-bottom: 6px;
+}
+
+footer {
+  background-color: #4A235A;
+  color: #F5EEF8;
+  padding: 16px 24px;
+  font-weight: bold;
+}
+
+img {
+  border: 10px solid #F4ECF7;
+  height: auto;
+  max-width: 100%;
+}
+
+.logo {
+  display: block;
+  width: 180px;
+  margin: 12px 0;
+}
+
+.ilustratie,
+.foto-proprie {
+  display: block;
+  width: 70%;
+  max-width: 520px;
+  margin: 12px 0;
+}
+
+/* Lățime 30%. Drumul până la dreapta este 70% (100% - 30%).
+   3s și steps(3) înseamnă un pas pe secundă, dus-întors. */
+.animata {
+  width: 30%;
+  height: auto;
+  display: block;
+  margin-top: 12px;
+  margin-right: 0;
+  margin-bottom: 12px;
+  margin-left: 0;
+  animation: oscilare 3s steps(3) infinite alternate;
+}
+
+@keyframes oscilare {
+  from {
+    margin-left: 0;
+  }
+  to {
+    margin-left: 70%;
+  }
+}
+
+table {
+  width: 70%;
+  margin-left: 0;
+  margin-right: auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background-color: #FFFFFF;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+th,
+td {
+  border: 1px solid #4A235A;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+thead th {
+  background-color: #6C3483;
+  color: #F5EEF8;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #F4ECF7;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #D7BDE2;
+}
+
+tr.rand-separator td {
+  background-color: #6C3483;
+  color: #F5EEF8;
+  font-weight: bold;
+  text-align: center;
+}
+
+#tabel-sport {
+  cursor: pointer;
+}
+
+.nota {
+  text-align: center;
+  white-space: nowrap;
+}
+
+td.actiuni {
+  white-space: normal;
+}
+
+td button {
+  margin: 2px 4px 2px 0;
+  padding: 4px 8px;
+}
+
+.paragraf-js {
+  font-weight: bold;
+  border-left: 6px solid #4A235A;
+  padding: 8px 12px;
+  background-color: #F5EEF8;
+  color: #1C2833;
+  max-width: 70%;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+  font-family: inherit;
+  font-size: 1rem;
+  width: 280px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 2px solid #4A235A;
+  background-color: #FFFFFF;
+  color: #1C2833;
+}
+
+.mesaj-succes,
+.mesaj-eroare {
+  padding: 10px 12px;
+  max-width: 68ch;
+  font-weight: bold;
+}
+
+.mesaj-succes {
+  background-color: #D5F5E3;
+  color: #145A32;
+  border: 2px solid #196F3D;
+}
+
+.mesaj-eroare {
+  background-color: #FADBD8;
+  color: #7B241C;
+  border: 2px solid #922B21;
+}
+
+/* Ascunsă până la autentificare. JavaScript îi pune display:block. */
+#zona-aplicatie {
+  display: none;
+}
+
+button:focus,
+a:focus {
+  outline: 3px solid #F7DC6F;
+  outline-offset: 2px;
+}

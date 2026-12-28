@@ -1,0 +1,50 @@
+[
+  {
+    "titlu": "Nașul",
+    "regizor": "Francis Ford Coppola",
+    "gen": "Dramă",
+    "nota": 10
+  },
+  {
+    "titlu": "Lista lui Schindler",
+    "regizor": "Steven Spielberg",
+    "gen": "Dramă istorică",
+    "nota": 9
+  },
+  {
+    "titlu": "Parazit",
+    "regizor": "Bong Joon-ho",
+    "gen": "Thriller",
+    "nota": 9
+  },
+  {
+    "titlu": "Amélie",
+    "regizor": "Jean-Pierre Jeunet",
+    "gen": "Comedie",
+    "nota": 8
+  },
+  {
+    "titlu": "Călătoria lui Chihiro",
+    "regizor": "Hayao Miyazaki",
+    "gen": "Animație",
+    "nota": 9
+  },
+  {
+    "titlu": "Metropolis",
+    "regizor": "Fritz Lang",
+    "gen": "Science-fiction",
+    "nota": 8
+  },
+  {
+    "titlu": "4 luni, 3 săptămâni și 2 zile",
+    "regizor": "Cristian Mungiu",
+    "gen": "Dramă",
+    "nota": 9
+  },
+  {
+    "titlu": "Casablanca",
+    "regizor": "Michael Curtiz",
+    "gen": "Dramă romantică",
+    "nota": 8
+  }
+]

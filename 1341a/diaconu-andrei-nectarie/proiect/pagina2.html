@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Diaconu Andrei Nectarie">
+  <meta name="description" content="Handbal: posturi, roluri tactice și fotografii proprii. Proiect PAW, Diaconu Andrei Nectarie.">
+  <title>Handbal | Cinematografie și handbal</title>
+  <link id="stil-activ" rel="stylesheet" href="css/stil1.css">
+</head>
+<body>
+  <div id="antet">
+    <h1>Cinematografie și handbal</h1>
+    <p>Proiect pentru Programarea Aplicațiilor Web, 2026-2027. Student: Diaconu Andrei Nectarie, grupa 1341.</p>
+    <p>
+      <button type="button" id="btn-schimba-stil">Schimbă stilul</button>
+      <button type="button" id="btn-schimba-fundal">Schimbă fundalul</button>
+    </p>
+    <p id="stare-stil">Stil activ: portocaliu (stil1.css). Fundalul zonei principale: implicit.</p>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Prezentare</a></li>
+      <li><a href="pagina1.html">Cinematografie</a></li>
+      <li><a href="pagina2.html" class="activ">Handbal</a></li>
+      <li><a href="pagina3.html">Colecție de filme</a></li>
+    </ul>
+  </nav>
+
+  <div id="main">
+    <h2>Handbalul, sport de echipă</h2>
+    <p>Handbalul se joacă cu mâna, pe un teren de 40 pe 20 de metri, între două echipe de câte șapte jucători aflați pe teren: șase de câmp și un portar. Scopul este simplu de spus și greu de făcut. Trebuie să duci mingea în poarta adversă, cu respect pentru pași, pentru dribling și pentru contactul permis de regulament. Meciul este rapid. Un atac poate dura câteva secunde, iar apărarea trebuie să se așeze imediat după pierderea mingii. De aceea handbalul cere și rezistență, și o gândire limpede în spații mici. Nu ajunge să arunci tare. Trebuie să știi unde sunt colegii și ce post are fiecare.</p>
+    <p>Urmăresc acest sport pentru că fiecare fază este o problemă de geometrie. Mingea circulă de la o extremă la alta, pivotul ține apărătorii ocupați, iar coordonatorul alege momentul pasei. Un gol frumos nu este doar puterea șutului, ci și pasele de dinainte. Seamănă, în acest sens, cu un film bine montat: contează cine intră în cadru și când. O pasă întârziată închide unghiul, la fel cum un cadru ținut prea mult răcește scena. Am ales handbalul ca al doilea subiect al proiectului tocmai pentru că îl pot descrie din roluri clare, nu din impresii generale.</p>
+
+    <h3>Reguli care schimbă jocul</h3>
+    <p>Jucătorul de câmp poate face cel mult trei pași cu mingea în mână. Apoi trebuie să paseze, să dribleze sau să arunce la poartă. Nu are voie să calce în careul de șase metri, dar poate sări de deasupra lui și să elibereze mingea înainte de aterizare. Portarul se mișcă liber în careu și poate opri mingea cu orice parte a corpului. Faultul se sancționează progresiv, de la aruncare liberă până la eliminarea de două minute. Aceste reguli obligă echipele să joace curat și să pregătească ieșirea din apărare înainte ca mingea să fie pierdută. Un jucător eliminat lasă echipa în inferioritate, iar adversarul mută imediat jocul spre zona rămasă descoperită.</p>
+
+    <h2>Posturi și roluri tactice</h2>
+    <p>O echipă de handbal nu este o sumă de șutori. Fiecare post acoperă o zonă și are o sarcină în atac, alta în apărare. Extrema stă aproape de margine ca să întindă blocul advers și să păstreze lățimea terenului. Interii aruncă de la distanță sau pătrund prin semicerc. Coordonatorul, numit adesea și centru, dă tempoul și schimbă partea de atac. Pivotul joacă cu spatele la poartă, face blocaje și caută mingea între apărători. Portarul nu este doar ultimul obstacol. O prindere bună este prima pasă a contraatacului. Dacă portarul dă mingea târziu, extrema nu mai are culoar. Dacă o dă devreme și precis, poarta adversă poate fi goală pentru o secundă.</p>
+
+    <h3>Fotografii de la handbal</h3>
+    <p>Cele două fotografii de mai jos sunt locurile mele pentru imagini proprii de la handbal, de la antrenament sau de la meci. Până le înlocuiesc cu pozele reale, în folder stau ilustrații de lucru, ca să nu rămână legături rupte. La trecerea mouse-ului peste ele, culoarea dispare și rămâne o variantă alb-negru. Când mouse-ul pleacă, fotografiile revin color. Efectul este făcut în JavaScript, cu evenimentele mouseover și mouseout, nu din foaia de stil. Așa pot explica la laborator unde se aplică filtrul și unde se scoate.</p>
+    <img class="foto-proprie" src="img/foto-proprie-1.jpg" alt="Fotografie proprie de la handbal, locul 1">
+    <img class="foto-proprie" src="img/foto-proprie-2.jpg" alt="Fotografie proprie de la handbal, locul 2">
+
+    <h3>Tabelul posturilor</h3>
+    <p>Tabelul rezumă posturile și rolurile tactice. Are un rând cu celule unite pe orizontală și o celulă întinsă pe două rânduri, ca să grupez apărarea separat de linia de atac. Dă click pe tabel: scriptul inserează un paragraf imediat înaintea lui și un paragraf imediat după el. La al doilea click nu se mai adaugă nimic. Poți reîncărca pagina dacă vrei să vezi din nou evenimentul de la capăt.</p>
+
+    <table id="tabel-sport">
+      <caption>Posturile jucătorilor de handbal și rolurile lor tactice</caption>
+      <thead>
+        <tr>
+          <th>Linie</th>
+          <th>Post</th>
+          <th>Rol tactic</th>
+          <th>Sarcină în atac</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2">Apărare și poartă</td>
+          <td>Portar</td>
+          <td>Ultimul apărător</td>
+          <td>Blochează șutul și pornește contraatacul</td>
+        </tr>
+        <tr>
+          <td>Apărător central</td>
+          <td>Organizatorul blocului defensiv</td>
+          <td>Închide pătrunderile prin mijlocul apărării</td>
+        </tr>
+        <tr class="rand-separator">
+          <td colspan="4">Linia de atac: posturi ofensive și rolul lor în faza de gol</td>
+        </tr>
+        <tr>
+          <td>Atac</td>
+          <td>Extremă stânga</td>
+          <td>Jucător de margine</td>
+          <td>Ține lățimea terenului și finalizează din unghi</td>
+        </tr>
+        <tr>
+          <td>Atac</td>
+          <td>Extremă dreapta</td>
+          <td>Jucător de margine</td>
+          <td>Primește pe contraatac și aruncă în cădere</td>
+        </tr>
+        <tr>
+          <td>Atac</td>
+          <td>Coordonator</td>
+          <td>Creierul fazei de atac</td>
+          <td>Schimbă partea și alege momentul pasei</td>
+        </tr>
+        <tr>
+          <td>Atac</td>
+          <td>Inter stânga</td>
+          <td>Jucător de aruncare și de pătrundere</td>
+          <td>Aruncă de la 9 metri sau intră spre careu</td>
+        </tr>
+        <tr>
+          <td>Atac</td>
+          <td>Pivot</td>
+          <td>Jucător cu spatele la poartă</td>
+          <td>Face blocaje pentru colegi și înscrie din contact</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>Copyright FSA gr. 1341 2026-2027 - Diaconu Andrei Nectarie</footer>
+  <script src="js/scripturi.js"></script>
+</body>
+</html>

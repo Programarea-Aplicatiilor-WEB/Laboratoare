@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Diaconu Andrei Nectarie">
+  <meta name="description" content="Aplicație de colecție de filme, cu autentificare locală. Proiect PAW, Diaconu Andrei Nectarie.">
+  <title>Colecție de filme | Cinematografie și handbal</title>
+  <link id="stil-activ" rel="stylesheet" href="css/stil1.css">
+</head>
+<body>
+  <div id="antet">
+    <h1>Cinematografie și handbal</h1>
+    <p>Proiect pentru Programarea Aplicațiilor Web, 2026-2027. Student: Diaconu Andrei Nectarie, grupa 1341.</p>
+    <p>
+      <button type="button" id="btn-schimba-stil">Schimbă stilul</button>
+      <button type="button" id="btn-schimba-fundal">Schimbă fundalul</button>
+    </p>
+    <p id="stare-stil">Stil activ: portocaliu (stil1.css). Fundalul zonei principale: implicit.</p>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Prezentare</a></li>
+      <li><a href="pagina1.html">Cinematografie</a></li>
+      <li><a href="pagina2.html">Handbal</a></li>
+      <li><a href="pagina3.html" class="activ">Colecție de filme</a></li>
+    </ul>
+  </nav>
+
+  <div id="main">
+    <div id="zona-auth">
+      <h2>Autentificare</h2>
+      <p>Ca să modifici colecția, înregistrează mai întâi un nume de utilizator și o parolă, apoi autentifică-te. Contul se salvează în acest browser. Tasta Enter în formular pornește autentificarea. Pentru un cont nou, apasă butonul Înregistrare. Parola rămâne în clar în localStorage: este o soluție de laborator, nu un sistem real de conturi.</p>
+      <!-- novalidate: mesajele de validare sunt afișate de JavaScript, în română, nu de browser -->
+      <form id="form-auth" autocomplete="off" novalidate>
+        <p>
+          <label for="nume-utilizator">Nume utilizator</label><br>
+          <input type="text" id="nume-utilizator" name="nume-utilizator">
+        </p>
+        <p>
+          <label for="parola">Parolă</label><br>
+          <input type="password" id="parola" name="parola">
+        </p>
+        <p>
+          <button type="button" id="btn-inregistrare">Înregistrare</button>
+          <button type="submit" id="btn-autentificare">Autentificare</button>
+        </p>
+      </form>
+      <p id="mesaj-auth"></p>
+    </div>
+
+    <div id="zona-aplicatie" style="display: none;">
+      <h2>Gestiunea colecției de filme</h2>
+      <p>La prima autentificare, dacă în browser nu există încă date la cheia colecției, lista se încarcă din fișierul date.json. Poți adăuga un film, îl poți modifica sau îl poți șterge. Nota este un număr întreg între 1 și 10. Butonul „Reîncarcă de pe server” aduce din nou lista din fișier și o pune peste cea salvată local. Mesajele de eroare apar lângă formular, nu într-o fereastră de alertă.</p>
+      <form id="form-film" autocomplete="off" novalidate>
+        <p>
+          <label for="titlu-film">Titlu film</label><br>
+          <input type="text" id="titlu-film" name="titlu-film" placeholder="ex: Nașul">
+        </p>
+        <p>
+          <label for="regizor-film">Regizor</label><br>
+          <input type="text" id="regizor-film" name="regizor-film" placeholder="ex: Francis Ford Coppola">
+        </p>
+        <p>
+          <label for="gen-film">Gen</label><br>
+          <input type="text" id="gen-film" name="gen-film" placeholder="ex: Dramă">
+        </p>
+        <p>
+          <label for="nota-film">Notă (număr întreg între 1 și 10)</label><br>
+          <input type="number" id="nota-film" name="nota-film" step="1" placeholder="1–10">
+        </p>
+        <p>
+          <button type="submit" id="btn-salveaza-film">Adaugă film</button>
+          <button type="button" id="btn-anuleaza-editare">Anulează editarea</button>
+          <button type="button" id="btn-reincarca">Reîncarcă de pe server</button>
+        </p>
+      </form>
+      <p id="mesaj-film"></p>
+
+      <table id="tabel-filme">
+        <caption>Colecția de filme</caption>
+        <thead>
+          <tr>
+            <th>Titlu film</th>
+            <th>Regizor</th>
+            <th>Gen</th>
+            <th class="nota">Notă</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody id="corp-tabel-filme"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>Copyright FSA gr. 1341 2026-2027 - Diaconu Andrei Nectarie</footer>
+  <script src="js/scripturi.js"></script>
+</body>
+</html>
