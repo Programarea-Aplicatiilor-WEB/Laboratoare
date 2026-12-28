@@ -453,6 +453,7 @@ function porneste() {
     butonFundal.addEventListener("click", schimbaFundalMain);
   }
 
+  
   pregatestePozeProprii();
 
   var tabelSport = document.getElementById("tabel-sport");
