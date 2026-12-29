@@ -1,0 +1,183 @@
+/* Varianta V3 - schema MOV
+   culoarea 1: #6c3483   culoarea 2: #f4ecf7
+   culoarea 3: #c39bd3   culoarea 4: #4a235a */
+
+/* ===== Pagina ===== */
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #2b1236;
+}
+
+#antet {
+  background-color: #6c3483; /* culoarea 1 */
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+nav {
+  background-color: #f4ecf7; /* culoarea 2 */
+  padding: 12px 20px;
+}
+
+#main {
+  background-color: #c39bd3; /* culoarea 3 */
+  padding: 20px;
+}
+
+footer {
+  background-color: #4a235a; /* culoarea 4 */
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+#main a {
+  color: #4a235a;
+}
+
+/* ===== Meniul: listă orizontală, linkuri ca butoane ===== */
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background-color: #4a235a;
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background-color: #c39bd3;
+  color: #2b1236;
+}
+
+nav a.activ {
+  background-color: #6c3483;
+  color: white;
+  font-weight: bold;
+}
+
+/* ===== Imagini ===== */
+img {
+  box-sizing: border-box; /* chenarul intră în lățimea imaginii */
+  width: 40%;
+  border: 10px solid #f4ecf7; /* culoarea 2 */
+  margin: 5px;
+  vertical-align: top;
+}
+
+.logo {
+  width: 180px;
+}
+
+/* 3 pași spre dreapta + 3 înapoi = 6 secunde, câte un pas pe secundă.
+   Imaginea are 30%, deci mai rămân 70% de parcurs: un pas = 70% / 3 = 23.33% */
+.animata {
+  display: block;
+  width: 30%;
+  margin: 5px 0;
+  position: relative;
+  animation: plimbare 6s step-end infinite;
+}
+
+@keyframes plimbare {
+  0% {
+    left: 0;
+  }
+  16.67% {
+    left: 23.33%;
+  }
+  33.33% {
+    left: 46.67%;
+  }
+  50% {
+    left: 70%;
+  }
+  66.67% {
+    left: 46.67%;
+  }
+  83.33% {
+    left: 23.33%;
+  }
+  100% {
+    left: 0;
+  }
+}
+
+/* ===== Tabele: 70% din lățime, aliniate la stânga ===== */
+table {
+  width: 70%;
+  margin-left: 0;
+  margin-right: auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #4a235a;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #4a235a;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f4ecf7;
+}
+
+tr:nth-child(odd) {
+  background-color: white;
+}
+
+/* ===== Butoane și formulare ===== */
+button {
+  background-color: #f4ecf7;
+  color: #2b1236;
+  border: 1px solid #4a235a;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #4a235a;
+  color: white;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+input {
+  display: block;
+  width: 300px;
+  padding: 6px;
+  margin-bottom: 10px;
+  border: 1px solid #4a235a;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+#mesaj-autentificare {
+  font-weight: bold;
+}
+
+#eroare {
+  color: #7a0000;
+  font-weight: bold;
+}
