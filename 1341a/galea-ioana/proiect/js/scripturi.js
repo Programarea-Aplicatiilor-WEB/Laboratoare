@@ -1,0 +1,1 @@
+// Fisierul principal JavaScript pentru toate paginile proiectului

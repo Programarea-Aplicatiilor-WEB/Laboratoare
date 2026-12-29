@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cărți cumpărate</title>
+    <link id="stil-curent" rel="stylesheet" href="css/stil1.css">
+    <script src="js/scripturi.js" defer></script>
+</head>
+<body>
+    <div id="antet">
+        <h1>Cărți cumpărate</h1>
+        <p>Evidența cărților care ne ajută să cultivăm discernământul în fața culturii digitale și a reclamelor.</p>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="pagina1.html">Muzica și creierul</a></li>
+            <li><a href="pagina2.html">Consumul media și spiritul</a></li>
+            <li><a href="pagina3.html" class="activ">Cărți cumpărate</a></li>
+        </ul>
+    </nav>
+
+    <div id="main">
+        <section id="zona-autentificare" class="card card-restrans">
+            <h2>Autentificare</h2>
+            <p>Înregistrează un cont local sau autentifică-te pentru a vedea și gestiona lista cărților cumpărate.</p>
+
+            <form id="form-auth" novalidate>
+                <div class="camp-formular">
+                    <label for="auth-user">Nume utilizator</label>
+                    <input type="text" id="auth-user" autocomplete="username">
+                </div>
+
+                <div class="camp-formular">
+                    <label for="auth-parola">Parolă</label>
+                    <input type="password" id="auth-parola" autocomplete="current-password">
+                </div>
+
+                <div class="grup-butoane">
+                    <button type="button" id="btn-inregistrare">Înregistrare</button>
+                    <button type="submit" id="btn-autentificare">Autentificare</button>
+                </div>
+            </form>
+
+            <p id="mesaj-auth" class="mesaj" aria-live="polite"></p>
+        </section>
+
+        <section id="zona-gestiune" hidden>
+            <div class="bara-utilizator card">
+                <p id="salut-utilizator"></p>
+                <button type="button" id="btn-deconectare" class="btn-secundar">Deconectare</button>
+            </div>
+
+            <div class="card">
+                <h2 id="titlu-formular">Adaugă o carte</h2>
+
+                <form id="form-carte" novalidate>
+                    <input type="hidden" id="index-editare" value="-1">
+
+                    <div class="grid-formular">
+                        <div class="camp-formular">
+                            <label for="carte-titlu">Titlu</label>
+                            <input type="text" id="carte-titlu" placeholder="ex: Atenția într-o lume grăbită">
+                        </div>
+
+                        <div class="camp-formular">
+                            <label for="carte-autor">Autor</label>
+                            <input type="text" id="carte-autor" placeholder="ex: Cal Newport">
+                        </div>
+
+                        <div class="camp-formular">
+                            <label for="carte-categorie">Categorie</label>
+                            <input type="text" id="carte-categorie" placeholder="ex: Discernământ digital">
+                        </div>
+
+                        <div class="camp-formular">
+                            <label for="carte-pret">Preț (lei)</label>
+                            <input type="number" id="carte-pret" step="0.01" min="0.01" placeholder="ex: 49.50">
+                        </div>
+                    </div>
+
+                    <div class="grup-butoane">
+                        <button type="submit" id="btn-salveaza">Adaugă cartea</button>
+                        <button type="button" id="btn-anuleaza" class="btn-secundar" hidden>Anulează modificarea</button>
+                    </div>
+                </form>
+
+                <p id="mesaj-formular" class="mesaj" aria-live="polite"></p>
+            </div>
+
+            <div class="card">
+                <div class="bara-tabel">
+                    <h2>Lista cărților</h2>
+                    <button type="button" id="btn-reincarca" class="btn-secundar">Reîncarcă de pe server</button>
+                </div>
+
+                <div class="tabel-responsive">
+                    <table id="tabel-carti">
+                        <thead>
+                            <tr>
+                                <th>Titlu</th>
+                                <th>Autor</th>
+                                <th>Categorie</th>
+                                <th>Preț (lei)</th>
+                                <th>Acțiuni</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corp-tabel-carti"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>Copyright FSA gr. 1341 2026-2027 - Galea Ioana</footer>
+</body>
+</html>
